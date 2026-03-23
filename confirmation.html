@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Order Confirmed | Shumaila's Gift Vouchers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --teal:         #1fc1d0;
+      --teal-dark:    #18a8b6;
+      --teal-faded:   rgba(31,194,208,.12);
+      --navy:         #001635;
+      --text-dark:    #2D3436;
+      --text-mid:     #565563;
+      --text-gray:    #636E72;
+      --text-light:   #B2BEC3;
+      --white:        #ffffff;
+      --bg:           #f3f3f3;
+      --bg-light:     #e9f9fa;
+      --border:       #E8EDED;
+      --shadow:       0 4px 20px rgba(0,0,0,.08);
+      --shadow-md:    0 8px 30px rgba(0,0,0,.12);
+      --radius:       8px;
+      --radius-lg:    12px;
+      --font-body:    'Outfit', -apple-system, sans-serif;
+      --font-heading: 'Inter', sans-serif;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text-dark);
+      font-size: 15px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ── SUCCESS BANNER ── */
+    .success-banner {
+      background: var(--navy);
+      color: var(--white);
+      text-align: center;
+      padding: 52px 20px 44px;
+      position: relative;
+      overflow: hidden;
+    }
+    .success-banner::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 4px; background: var(--teal);
+    }
+
+    /* Animated checkmark */
+    .check-circle {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: var(--teal);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      animation: pop .4s cubic-bezier(.175,.885,.32,1.275) both;
+      box-shadow: 0 0 0 0 rgba(31,193,208,.5);
+      animation: pop .4s cubic-bezier(.175,.885,.32,1.275) both, pulse 2s 0.5s ease-out infinite;
+    }
+    @keyframes pop {
+      0%   { transform: scale(0); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(31,193,208,.5); }
+      70%  { box-shadow: 0 0 0 18px rgba(31,193,208,0); }
+      100% { box-shadow: 0 0 0 0 rgba(31,193,208,0); }
+    }
+    .check-circle svg { width: 36px; height: 36px; color: white; }
+
+    .success-eyebrow {
+      font-family: var(--font-heading);
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+    .success-banner h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .success-banner p {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,.72);
+      max-width: 440px;
+      margin: 0 auto;
+      font-weight: 300;
+    }
+
+    /* ── EMAIL NOTICE ── */
+    .email-notice {
+      background: var(--teal-faded);
+      border: 1px solid rgba(31,193,208,.3);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .email-notice-icon {
+      width: 40px; height: 40px;
+      background: var(--teal);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .email-notice-icon svg { width: 18px; height: 18px; color: white; }
+    .email-notice-text h4 {
+      font-family: var(--font-heading);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+    .email-notice-text p {
+      font-size: 0.82rem;
+      color: var(--text-mid);
+    }
+    .email-notice-text strong { color: var(--teal-dark); }
+
+    /* ── MAIN WRAP ── */
+    .page-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 36px 16px 60px;
+    }
+
+    /* ── GRID ── */
+    .confirm-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 760px) {
+      .confirm-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── PANEL ── */
+    .panel {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 24px 22px;
+      margin-bottom: 20px;
+    }
+    .panel:last-child { margin-bottom: 0; }
+    .panel-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ── ORDER DETAILS ── */
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+      gap: 12px;
+    }
+    .detail-row:last-child { border-bottom: none; }
+    .detail-key { color: var(--text-mid); }
+    .detail-val { font-weight: 600; color: var(--text-dark); text-align: right; }
+    .detail-val.teal { color: var(--teal); }
+
+    .total-row {
+      background: var(--teal-faded);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+    }
+    .total-label {
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal-dark);
+    }
+    .total-amount {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--teal-dark);
+    }
+
+    /* ── ORDER ID BADGE ── */
+    .order-id-badge {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .order-id-label {
+      font-family: var(--font-heading);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,.6);
+    }
+    .order-id-val {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--teal);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── CARD PREVIEW ── */
+    .card-preview-wrap {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .card-preview-wrap img { width: 100%; display: block; }
+    .card-preview-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,22,53,.72) 0%, transparent 55%);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: flex-end;
+      padding: 16px;
+    }
+    .preview-to-text {
+      font-family: var(--font-display);
+      font-size: 1.1rem; font-style: italic;
+      color: white; margin-bottom: 3px;
+      text-align: center;
+      text-shadow: 0 1px 4px rgba(0,0,0,.5);
+    }
+    .preview-msg-text {
+      font-size: 0.78rem; color: rgba(255,255,255,.85);
+      text-align: center; font-weight: 300;
+      text-shadow: 0 1px 3px rgba(0,0,0,.4);
+      max-width: 90%; line-height: 1.4;
+    }
+    .preview-from-text {
+      font-size: 0.7rem; color: rgba(255,255,255,.65);
+      text-align: center; margin-top: 4px;
+    }
+    .preview-amount-badge {
+      position: absolute; top: 12px; right: 12px;
+      background: var(--teal);
+      color: white;
+      font-family: var(--font-heading);
+      font-size: 1rem; font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.25);
+    }
+
+    /* ── WHAT HAPPENS NEXT ── */
+    .next-steps { }
+    .next-step-item {
+      display: flex;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .next-step-item:last-child { border-bottom: none; }
+    .next-step-num {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      background: var(--teal-faded);
+      border: 2px solid var(--teal);
+      color: var(--teal);
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .next-step-text h4 {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 2px;
+    }
+    .next-step-text p {
+      font-size: 0.8rem;
+      color: var(--text-mid);
+    }
+
+    /* ── BUTTONS ── */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      background: var(--teal);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .2s;
+    }
+    .btn-primary:hover { background: var(--teal-dark); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      background: transparent;
+      color: var(--navy);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all .2s;
+    }
+    .btn-secondary:hover { border-color: var(--navy); }
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    /* ── TRUST ── */
+    .trust-strip {
+      background: var(--bg-light);
+      border-top: 1px solid #c5e8e4;
+      padding: 20px;
+    }
+    .trust-inner {
+      max-width: 860px; margin: 0 auto;
+      display: flex; justify-content: center;
+      gap: 24px; flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 0.78rem; color: var(--text-mid);
+    }
+    .trust-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
+  </style>
+</head>
+<body>
+
+<!-- SUCCESS BANNER -->
+<header class="success-banner">
+  <div class="check-circle" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+  </div>
+  <p class="success-eyebrow">Shumaila's Aesthetic &amp; Laser Clinics</p>
+  <h1>Payment Confirmed!</h1>
+  <p>Your gift voucher has been successfully purchased. A confirmation has been sent to your email.</p>
+</header>
+
+<!-- MAIN -->
+<main class="page-wrap" id="main">
+
+  <!-- Email notification -->
+  <div class="email-notice" id="email-notice">
+    <div class="email-notice-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    </div>
+    <div class="email-notice-text">
+      <h4>Confirmation Email Sent</h4>
+      <p>We have sent a confirmation to <strong id="buyer-email-display">your email address</strong>. The gift voucher has also been sent directly to the recipient.</p>
+    </div>
+  </div>
+
+  <!-- Order ID -->
+  <div class="order-id-badge">
+    <span class="order-id-label">Order Reference</span>
+    <span class="order-id-val" id="order-id-display">SHU-XXXXXXXX</span>
+  </div>
+
+  <!-- Grid -->
+  <div class="confirm-grid">
+
+    <!-- LEFT: Order details + next steps -->
+    <div>
+      <div class="panel">
+        <h3 class="panel-title">Order Details</h3>
+        <div class="detail-row">
+          <span class="detail-key">Design</span>
+          <span class="detail-val" id="conf-design">—</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Voucher Amount</span>
+          <span class="detail-val" id="conf-amount">—</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Recipient</span>
+          <span class="detail-val" id="conf-recipient">—</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">From</span>
+          <span class="detail-val" id="conf-from">—</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Delivery Method</span>
+          <span class="detail-val teal" id="conf-delivery">—</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Delivery Cost</span>
+          <span class="detail-val" id="conf-delivery-cost">—</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Purchase Date</span>
+          <span class="detail-val" id="conf-date">—</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Valid Until</span>
+          <span class="detail-val" id="conf-expiry">—</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Payment Method</span>
+          <span class="detail-val" id="conf-payment">—</span>
+        </div>
+        <div class="total-row">
+          <span class="total-label">Total Paid</span>
+          <span class="total-amount" id="conf-total">£0.00</span>
+        </div>
+      </div>
+
+      <!-- What happens next -->
+      <div class="panel">
+        <h3 class="panel-title">What Happens Next</h3>
+        <div class="next-steps" id="next-steps">
+          <!-- Populated by JS -->
+        </div>
+        <div class="btn-row">
+          <a href="https://www.shumailas.com" class="btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            Return to Shumaila's
+          </a>
+          <a href="index.html" class="btn-secondary">
+            Buy Another Voucher
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Card preview -->
+    <div>
+      <div class="panel">
+        <h3 class="panel-title">Your Gift Voucher</h3>
+        <div class="card-preview-wrap">
+          <img id="conf-card-img" src="card_template_1.png" alt="Gift voucher"/>
+          <div class="card-preview-overlay">
+            <div class="preview-to-text" id="conf-preview-to">For Someone Special</div>
+            <div class="preview-msg-text" id="conf-preview-msg"></div>
+            <div class="preview-from-text" id="conf-preview-from"></div>
+          </div>
+          <div class="preview-amount-badge" id="conf-preview-amount">£—</div>
+        </div>
+        <p style="font-size:0.78rem;color:var(--text-mid);text-align:center;margin-top:10px;line-height:1.5">
+          This voucher is valid for 12 months from the date of purchase and can be redeemed at any Shumaila's clinic in the UK.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-inner">
+    <div class="trust-item"><span class="trust-dot"></span>Redeemable at all 9 UK clinics</div>
+    <div class="trust-item"><span class="trust-dot"></span>Valid for 12 months</div>
+    <div class="trust-item"><span class="trust-dot"></span>Established 2004 · 3000+ reviews</div>
+    <div class="trust-item"><span class="trust-dot"></span><a href="https://www.shumailas.com" style="color:var(--teal);text-decoration:none">shumailas.com</a></div>
+  </div>
+</div>
+
+<script>
+// Load order from sessionStorage
+const raw = sessionStorage.getItem('shumailasOrder');
+const order = raw ? JSON.parse(raw) : null;
+
+const paymentLabels = {
+  card: 'Credit / Debit Card',
+  paypal: 'PayPal',
+  apple: 'Apple Pay',
+  google: 'Google Pay',
+  klarna: 'Klarna',
+  bank: 'Bank Transfer'
+};
+
+if (order) {
+  // Order ID
+  document.getElementById('order-id-display').textContent = order.orderId || 'SHU-XXXXXXXX';
+
+  // Email notice
+  if (order.buyerEmail) {
+    document.getElementById('buyer-email-display').textContent = order.buyerEmail;
+  }
+
+  // Order details
+  document.getElementById('conf-design').textContent = order.cardName || '—';
+  document.getElementById('conf-amount').textContent = order.amount ? `£${parseFloat(order.amount).toFixed(2)}` : '—';
+  document.getElementById('conf-recipient').textContent = order.toName || '—';
+  document.getElementById('conf-from').textContent = order.fromName || '—';
+  document.getElementById('conf-date').textContent = order.date || '—';
+  document.getElementById('conf-payment').textContent = paymentLabels[order.payment] || order.payment || '—';
+
+  // Delivery
+  let deliveryLabel = '—';
+  let deliveryCost = 'Free';
+  let postage = 0;
+  if (order.delivery === 'email') {
+    deliveryLabel = 'E-Card — Sent by Email';
+  } else if (order.delivery === 'physical') {
+    if (order.physical === 'post') {
+      deliveryLabel = 'Physical Card — Posted to Address';
+      deliveryCost = '£3.99';
+      postage = 3.99;
+    } else {
+      deliveryLabel = 'Physical Card — Clinic Pickup';
+    }
+  }
+  document.getElementById('conf-delivery').textContent = deliveryLabel;
+  document.getElementById('conf-delivery-cost').textContent = deliveryCost;
+
+  // Total
+  const total = (parseFloat(order.amount) || 0) + postage;
+  document.getElementById('conf-total').textContent = `£${total.toFixed(2)}`;
+
+  // Expiry (12 months from today)
+  const expiry = new Date();
+  expiry.setFullYear(expiry.getFullYear() + 1);
+  document.getElementById('conf-expiry').textContent = expiry.toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
+
+  // Card preview
+  if (order.cardImg) document.getElementById('conf-card-img').src = order.cardImg;
+  document.getElementById('conf-preview-to').textContent = order.toName ? `For ${order.toName}` : 'For Someone Special';
+  document.getElementById('conf-preview-msg').textContent = order.msg || '';
+  document.getElementById('conf-preview-from').textContent = order.fromName ? `With love from ${order.fromName}` : '';
+  document.getElementById('conf-preview-amount').textContent = order.amount ? `£${parseFloat(order.amount).toFixed(2)}` : '£—';
+
+  // What happens next
+  const steps = [];
+  if (order.delivery === 'email') {
+    steps.push({ n:1, title:'Confirmation Email Sent', desc:`A confirmation has been sent to ${order.buyerEmail || 'your email address'}.` });
+    steps.push({ n:2, title:'Voucher Delivered to Recipient', desc:`The gift voucher e-card has been sent to ${order.toName || 'the recipient'}'s email address.` });
+    steps.push({ n:3, title:'Recipient Books a Treatment', desc:'The recipient can use their voucher code to book any treatment at any Shumaila\'s clinic.' });
+  } else if (order.physical === 'post') {
+    steps.push({ n:1, title:'Confirmation Email Sent', desc:`A confirmation has been sent to ${order.buyerEmail || 'your email address'}.` });
+    steps.push({ n:2, title:'Card Being Prepared', desc:'Your physical gift card is being prepared and will be dispatched within 1–2 business days.' });
+    steps.push({ n:3, title:'Delivered by Royal Mail', desc:'Your card will arrive within 3–5 business days. A tracking number will be emailed to you.' });
+    steps.push({ n:4, title:'Recipient Redeems at Clinic', desc:'The recipient can present the physical card at any Shumaila\'s clinic to redeem their treatment.' });
+  } else {
+    steps.push({ n:1, title:'Confirmation Email Sent', desc:`A confirmation has been sent to ${order.buyerEmail || 'your email address'}.` });
+    steps.push({ n:2, title:'Card Ready for Collection', desc:'Your physical gift card will be ready to collect from your chosen clinic within 24 hours.' });
+    steps.push({ n:3, title:'Collect from Clinic', desc:'Simply show your order reference at the clinic reception to collect the card.' });
+    steps.push({ n:4, title:'Gift the Card', desc:'Present the physical card to the recipient — they can redeem it at any Shumaila\'s clinic.' });
+  }
+
+  const container = document.getElementById('next-steps');
+  steps.forEach(s => {
+    container.innerHTML += `
+      <div class="next-step-item">
+        <div class="next-step-num">${s.n}</div>
+        <div class="next-step-text">
+          <h4>${s.title}</h4>
+          <p>${s.desc}</p>
+        </div>
+      </div>`;
+  });
+
+} else {
+  // No order data — show generic message
+  document.getElementById('order-id-display').textContent = 'SHU-DEMO';
+  document.getElementById('conf-design').textContent = 'Blue Orchid';
+  document.getElementById('conf-amount').textContent = '£50.00';
+  document.getElementById('conf-recipient').textContent = 'Sarah';
+  document.getElementById('conf-from').textContent = 'Emma';
+  document.getElementById('conf-delivery').textContent = 'E-Card — Sent by Email';
+  document.getElementById('conf-delivery-cost').textContent = 'Free';
+  document.getElementById('conf-total').textContent = '£50.00';
+  document.getElementById('conf-date').textContent = new Date().toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
+  const expiry = new Date(); expiry.setFullYear(expiry.getFullYear() + 1);
+  document.getElementById('conf-expiry').textContent = expiry.toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
+  document.getElementById('conf-payment').textContent = 'Credit / Debit Card';
+  document.getElementById('conf-preview-to').textContent = 'For Sarah';
+  document.getElementById('conf-preview-msg').textContent = 'Wishing you a wonderful treat!';
+  document.getElementById('conf-preview-from').textContent = 'With love from Emma';
+  document.getElementById('conf-preview-amount').textContent = '£50.00';
+  document.getElementById('next-steps').innerHTML = `
+    <div class="next-step-item"><div class="next-step-num">1</div><div class="next-step-text"><h4>Confirmation Email Sent</h4><p>A confirmation has been sent to your email address.</p></div></div>
+    <div class="next-step-item"><div class="next-step-num">2</div><div class="next-step-text"><h4>Voucher Delivered to Recipient</h4><p>The gift voucher e-card has been sent to the recipient's email address.</p></div></div>
+    <div class="next-step-item"><div class="next-step-num">3</div><div class="next-step-text"><h4>Recipient Books a Treatment</h4><p>The recipient can use their voucher code to book any treatment at any Shumaila's clinic.</p></div></div>`;
+}
+</script>
+</body>
+</html>

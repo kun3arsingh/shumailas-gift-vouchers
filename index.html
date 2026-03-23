@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gift Vouchers | Shumaila's</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <!-- Montserrat = closest free match to Made Tommy (geometric bold sans-serif used on shumailas.com) -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── SHUMAILA'S DESIGN TOKENS ── */
+    :root {
+      --teal:          #1fc1d0;
+      --teal-dark:     #18a8b6;
+      --teal-faded:    rgba(31,193,208,.12);
+      --navy:          #001635;
+      --text-dark:     #2D3436;
+      --text-mid:      #565563;
+      --text-gray:     #636E72;
+      --text-light:    #B2BEC3;
+      --white:         #ffffff;
+      --off-white:     #f5fafa;
+      --bg:            #f3f3f3;
+      --bg-light:      #e9f9fa;
+      --border:        #E8EDED;
+      --border-mid:    #dddddd;
+      --shadow:        0 4px 20px rgba(0,0,0,.08);
+      --shadow-md:     0 8px 30px rgba(0,0,0,.12);
+      --shadow-lg:     0 5px 15px rgba(0,0,0,.15);
+      --radius:        8px;
+      --radius-lg:     12px;
+      /* Montserrat = geometric bold sans-serif, matches Made Tommy used on shumailas.com */
+      --font-body:     'Outfit', -apple-system, sans-serif;
+      --font-heading:  'Montserrat', -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text-dark);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* ── HERO — compact, teal background matching logo colour ── */
+    .hero {
+      background: var(--teal);
+      color: var(--white);
+      text-align: center;
+      padding: 28px 20px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: rgba(255,255,255,.25);
+    }
+    .hero-eyebrow {
+      font-family: var(--font-heading);
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.8);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 6px;
+      color: var(--white);
+      letter-spacing: -0.01em;
+    }
+    .hero p {
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      color: rgba(255,255,255,.85);
+      max-width: 420px;
+      margin: 0 auto 14px;
+      font-weight: 300;
+    }
+    .hero-badges {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      background: rgba(255,255,255,.18);
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--white);
+      font-family: var(--font-heading);
+      letter-spacing: 0.02em;
+    }
+
+    /* ── STEPS BAR ── */
+    .steps-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 20px;
+    }
+    .steps-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .step {
+      flex: 1;
+      text-align: center;
+      padding: 0 12px;
+      position: relative;
+    }
+    .step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0; top: 16px;
+      width: 50%;
+      height: 1px;
+      background: var(--border-mid);
+    }
+    .step:not(:first-child)::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 16px;
+      width: 50%;
+      height: 1px;
+      background: var(--border-mid);
+    }
+    .step-num {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--teal);
+      color: var(--white);
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 6px;
+      position: relative; z-index: 1;
+    }
+    .step.done .step-num { background: var(--teal-dark); }
+    .step.inactive .step-num { background: var(--border-mid); color: var(--text-gray); }
+    .step-label {
+      font-family: var(--font-heading);
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-mid);
+    }
+    .step.active .step-label { color: var(--teal); }
+    @media (max-width: 560px) {
+      .step-label { font-size: 0.58rem; }
+    }
+
+    /* ── MAIN WRAPPER ── */
+    .page-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 16px 60px;
+    }
+
+    /* ── SECTION TITLE ── */
+    .section-title {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+    .section-title h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+    .section-title p {
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .teal-line {
+      width: 40px; height: 3px;
+      background: var(--teal);
+      border-radius: 2px;
+      margin: 8px auto 0;
+    }
+
+    /* ── CARD GRID ── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-bottom: 40px;
+    }
+    @media (max-width: 820px) {
+      .card-grid { grid-template-columns: 1fr; max-width: 460px; margin-left: auto; margin-right: auto; }
+    }
+
+    /* ── VOUCHER CARD ── */
+    .v-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 2px solid transparent;
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+      cursor: pointer;
+      position: relative;
+    }
+    .v-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .v-card.selected {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 4px rgba(31,193,208,.18), var(--shadow-md);
+    }
+    .v-card .tick {
+      position: absolute; top: 10px; right: 10px;
+      width: 26px; height: 26px;
+      background: var(--teal);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transform: scale(.5);
+      transition: opacity .2s, transform .2s;
+      z-index: 5;
+    }
+    .v-card.selected .tick { opacity: 1; transform: scale(1); }
+    .v-card .tick svg { width: 13px; height: 13px; color: white; }
+
+    .card-img {
+      width: 100%; aspect-ratio: 3/2; overflow: hidden;
+      background: var(--bg-light); position: relative;
+    }
+    .card-img img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform .3s ease;
+      cursor: zoom-in;
+    }
+    .v-card:hover .card-img img { transform: scale(1.03); }
+    .card-style-tag {
+      position: absolute; bottom: 8px; left: 8px;
+      background: rgba(0,22,53,.65);
+      color: var(--white);
+      font-family: var(--font-heading);
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 4px;
+      backdrop-filter: blur(3px);
+    }
+
+    .card-body { padding: 16px 16px 18px; }
+    .card-name {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+      letter-spacing: -0.01em;
+    }
+    .card-desc {
+      font-size: 0.8rem;
+      color: var(--text-mid);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    /* Amount input */
+    .amount-field-label {
+      font-family: var(--font-heading);
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-gray);
+      margin-bottom: 6px;
+    }
+    .amount-input-wrap {
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color .18s;
+      margin-bottom: 6px;
+    }
+    .amount-input-wrap:focus-within { border-color: var(--teal); }
+    .amount-prefix {
+      background: var(--bg);
+      border-right: 1.5px solid var(--border);
+      padding: 10px 12px;
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-mid);
+    }
+    .amount-input {
+      flex: 1; border: none; outline: none;
+      padding: 10px 12px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      background: transparent;
+    }
+    .amount-hint {
+      font-size: 0.7rem;
+      color: var(--text-light);
+      margin-bottom: 14px;
+    }
+
+    /* Select button */
+    .btn-select {
+      width: 100%;
+      padding: 11px;
+      background: var(--teal);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .2s, transform .1s;
+    }
+    .btn-select:hover { background: var(--teal-dark); }
+    .btn-select:active { transform: scale(.98); }
+    .btn-select.active-state { background: #148f9b; }
+
+    /* ── DIVIDER ── */
+    .section-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0 0 32px;
+    }
+
+    /* ── REVIEWS SECTION ── */
+    .reviews-section {
+      margin-bottom: 44px;
+    }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    @media (max-width: 820px) {
+      .reviews-grid { grid-template-columns: 1fr; max-width: 460px; margin: 0 auto; }
+    }
+    .review-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 20px 18px;
+      border-left: 3px solid var(--teal);
+    }
+    .review-stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 10px;
+    }
+    .star {
+      width: 16px; height: 16px;
+      fill: #f5a623;
+    }
+    .review-text {
+      font-size: 0.85rem;
+      color: var(--text-dark);
+      line-height: 1.55;
+      margin-bottom: 12px;
+      font-style: italic;
+    }
+    .review-author {
+      font-family: var(--font-heading);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .review-date {
+      font-size: 0.7rem;
+      color: var(--text-light);
+      margin-top: 2px;
+    }
+    .reviews-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .reviews-header h3 {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+    .reviews-rating-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 8px 14px;
+      box-shadow: var(--shadow);
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .reviews-rating-badge .big-star {
+      fill: #f5a623;
+      width: 18px; height: 18px;
+    }
+    .rating-score { font-size: 1.1rem; font-weight: 800; color: var(--navy); }
+
+    /* ── PERSONALISE SECTION ── */
+    .personalise-section {
+      display: none;
+      margin-bottom: 36px;
+    }
+    .personalise-section.visible { display: block; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 720px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    /* Form panel */
+    .panel {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 24px 22px;
+    }
+    .panel-title {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+      letter-spacing: -0.01em;
+    }
+    .panel-sub {
+      font-size: 0.82rem;
+      color: var(--text-mid);
+      margin-bottom: 18px;
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .form-row.single { grid-template-columns: 1fr; }
+    @media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
+
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-label {
+      font-family: var(--font-heading);
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-gray);
+    }
+    .form-input, .form-textarea, .form-select {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color .18s;
+      background: var(--white);
+      -webkit-appearance: none;
+    }
+    .form-input:focus, .form-textarea:focus, .form-select:focus { border-color: var(--teal); }
+    .form-textarea { resize: vertical; min-height: 88px; }
+    .char-count { font-size: 0.7rem; color: var(--text-light); text-align: right; }
+
+    /* Delivery toggle */
+    .delivery-toggle {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .delivery-opt {
+      flex: 1;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all .18s;
+      background: var(--white);
+    }
+    .delivery-opt:hover { border-color: var(--teal); }
+    .delivery-opt.active {
+      border-color: var(--teal);
+      background: var(--teal-faded);
+    }
+    .delivery-opt-icon { font-size: 1.3rem; margin-bottom: 4px; }
+    .delivery-opt-label {
+      font-family: var(--font-heading);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-mid);
+    }
+    .delivery-opt.active .delivery-opt-label { color: var(--teal); }
+    .delivery-opt-sub {
+      font-size: 0.65rem;
+      color: var(--text-light);
+      margin-top: 3px;
+      font-family: var(--font-body);
+    }
+    .delivery-opt.active .delivery-opt-sub { color: var(--teal-dark); }
+
+    .address-fields { display: none; }
+    .address-fields.visible { display: block; }
+
+    /* Delivery info note */
+    .delivery-info-note {
+      background: var(--teal-faded);
+      border: 1px solid rgba(31,193,208,.25);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      color: var(--teal-dark);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .delivery-info-note svg { flex-shrink: 0; margin-top: 1px; }
+
+    /* ── LIVE PREVIEW PANEL ── */
+    .preview-panel {
+      position: sticky;
+      top: 20px;
+    }
+    .preview-card-wrap {
+      width: 100%;
+      aspect-ratio: 3/2;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 14px;
+    }
+    .preview-card-wrap img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .preview-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 16px;
+      background: linear-gradient(to top, rgba(0,22,53,.72) 0%, transparent 55%);
+    }
+    .preview-to {
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 2px;
+      text-align: center;
+      text-shadow: 0 1px 4px rgba(0,0,0,.5);
+    }
+    .preview-msg {
+      font-family: var(--font-body);
+      font-size: 0.76rem;
+      color: rgba(255,255,255,.85);
+      text-align: center;
+      font-weight: 300;
+      text-shadow: 0 1px 3px rgba(0,0,0,.4);
+      max-width: 90%;
+      line-height: 1.4;
+    }
+    .preview-amount-badge {
+      position: absolute;
+      top: 12px; right: 12px;
+      background: var(--teal);
+      color: var(--white);
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      font-weight: 800;
+      padding: 5px 13px;
+      border-radius: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.25);
+    }
+    .preview-from {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      color: rgba(255,255,255,.7);
+      text-align: center;
+      margin-top: 4px;
+    }
+    .preview-meta {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 12px 14px;
+    }
+    .preview-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+    .preview-meta-row:last-child { border-bottom: none; }
+    .preview-meta-key { color: var(--text-mid); }
+    .preview-meta-val { font-weight: 700; color: var(--text-dark); text-align: right; font-family: var(--font-heading); font-size: 0.78rem; }
+    .preview-meta-val.teal { color: var(--teal); }
+
+    /* ── CHECKOUT SECTION ── */
+    .checkout-section {
+      display: none;
+      margin-bottom: 36px;
+    }
+    .checkout-section.visible { display: block; }
+
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .checkout-grid { grid-template-columns: 1fr; }
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+      gap: 12px;
+    }
+    .summary-line:last-of-type { border-bottom: none; }
+    .summary-key { color: var(--text-mid); }
+    .summary-val { font-weight: 700; color: var(--text-dark); text-align: right; font-family: var(--font-heading); font-size: 0.82rem; }
+    .summary-total-row {
+      background: var(--teal-faded);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+    }
+    .summary-total-label {
+      font-family: var(--font-heading);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal-dark);
+    }
+    .summary-total-amount {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+    }
+
+    /* Payment methods */
+    .payment-methods-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .pay-method {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all .18s;
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .pay-method:hover { border-color: var(--teal); }
+    .pay-method.active {
+      border-color: var(--teal);
+      background: var(--teal-faded);
+    }
+    .pay-method-logo {
+      height: 22px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pay-method-logo svg { height: 22px; width: auto; }
+    .pay-method-label {
+      font-family: var(--font-heading);
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-mid);
+    }
+    .pay-method.active .pay-method-label { color: var(--teal); }
+
+    .card-fields { display: none; margin-bottom: 14px; }
+    .card-fields.visible { display: block; }
+
+    .btn-pay {
+      width: 100%;
+      padding: 15px;
+      background: var(--teal);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .2s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-pay:hover { background: var(--teal-dark); }
+    .btn-pay svg { width: 18px; height: 18px; }
+    .pay-note {
+      text-align: center;
+      font-size: 0.7rem;
+      color: var(--text-light);
+      margin-top: 10px;
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+      font-family: var(--font-heading);
+    }
+    .pay-note svg { width: 12px; height: 12px; }
+
+    /* ── TRUST STRIP ── */
+    .trust-strip {
+      background: var(--bg-light);
+      border-top: 1px solid #c5e8e4;
+      padding: 18px 20px;
+    }
+    .trust-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      color: var(--text-mid);
+      font-family: var(--font-heading);
+      font-weight: 500;
+    }
+    .trust-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+      flex-shrink: 0;
+    }
+
+    /* ── STICKY MOBILE BAR ── */
+    .sticky-mobile {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 100;
+      box-shadow: 0 -4px 16px rgba(0,0,0,.08);
+    }
+    .sticky-mobile.visible { display: flex; }
+    .sticky-info { font-size: 0.8rem; color: var(--text-mid); }
+    .sticky-info strong { color: var(--navy); font-size: 0.95rem; font-family: var(--font-heading); font-weight: 800; }
+    .btn-sticky {
+      padding: 11px 20px;
+      background: var(--teal);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .2s;
+      letter-spacing: 0.04em;
+    }
+    .btn-sticky:hover { background: var(--teal-dark); }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,22,53,.7);
+      z-index: 200;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      opacity: 0; pointer-events: none;
+      transition: opacity .25s;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      max-width: 540px; width: 100%;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      transform: scale(.92);
+      transition: transform .25s;
+    }
+    .modal-overlay.open .modal { transform: scale(1); }
+    .modal img { width: 100%; display: block; }
+    .modal-body { padding: 18px 20px 20px; }
+    .modal-title {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .modal-sub { font-size: 0.82rem; color: var(--text-mid); margin-bottom: 14px; }
+    .modal-actions { display: flex; gap: 10px; }
+    .btn-modal-pick {
+      flex: 1; padding: 11px;
+      background: var(--teal); color: var(--white);
+      border: none; border-radius: var(--radius);
+      font-family: var(--font-heading);
+      font-size: 0.78rem; font-weight: 800;
+      cursor: pointer; transition: background .2s;
+      text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .btn-modal-pick:hover { background: var(--teal-dark); }
+    .btn-modal-close {
+      padding: 11px 18px;
+      background: transparent; color: var(--text-mid);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      font-family: var(--font-heading);
+      font-size: 0.78rem; font-weight: 700;
+      cursor: pointer; transition: all .18s;
+    }
+    .btn-modal-close:hover { border-color: var(--navy); color: var(--navy); }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed; bottom: 24px; left: 50%;
+      transform: translateX(-50%) translateY(60px);
+      background: var(--navy);
+      color: var(--white);
+      padding: 11px 22px;
+      border-radius: var(--radius);
+      font-size: 0.82rem;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      z-index: 9999;
+      transition: transform .3s ease;
+      white-space: nowrap;
+      box-shadow: var(--shadow-md);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ── CHECKOUT CTA BUTTON ── */
+    .btn-checkout-cta {
+      width: 100%;
+      padding: 13px;
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .2s, transform .1s;
+      margin-top: 18px;
+    }
+    .btn-checkout-cta:hover { background: #001020; }
+    .btn-checkout-cta:active { transform: scale(.98); }
+
+    /* ── UTILITY ── */
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<!-- HERO — compact, teal background -->
+<header class="hero">
+  <p class="hero-eyebrow">Shumaila's Aesthetic &amp; Laser Clinics</p>
+  <h1>Gift Vouchers</h1>
+  <p>Give the gift of beauty — choose a design, personalise it, and send instantly or by post.</p>
+  <div class="hero-badges">
+    <span class="badge">Instant Email Delivery</span>
+    <span class="badge">Physical Card Option</span>
+    <span class="badge">Valid 12 Months</span>
+    <span class="badge">All UK Clinics</span>
+  </div>
+</header>
+
+<!-- STEPS BAR -->
+<div class="steps-bar" id="steps-bar">
+  <div class="steps-inner">
+    <div class="step active" id="step-1">
+      <div class="step-num">1</div>
+      <div class="step-label">Choose Design</div>
+    </div>
+    <div class="step inactive" id="step-2">
+      <div class="step-num">2</div>
+      <div class="step-label">Personalise</div>
+    </div>
+    <div class="step inactive" id="step-3">
+      <div class="step-num">3</div>
+      <div class="step-label">Checkout</div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE WRAP -->
+<main class="page-wrap" id="main">
+
+  <!-- ── STEP 1: CHOOSE DESIGN ── -->
+  <section id="section-design">
+    <div class="section-title">
+      <h2>Choose Your Design</h2>
+      <p>Select one of our three e-card or physical card templates below.</p>
+      <div class="teal-line"></div>
+    </div>
+
+    <div class="card-grid" id="card-grid">
+
+      <!-- CARD 1 -->
+      <article class="v-card" id="card-1" tabindex="0" role="button" aria-label="Blue Orchid template">
+        <div class="tick" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="card-img">
+          <img src="card_template_1.png" alt="Blue Orchid — white background with blue orchid flowers and teal centre panel" loading="eager"/>
+          <span class="card-style-tag">Classic</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-name">Blue Orchid</h3>
+          <p class="card-desc">Our signature design — white with blue orchid blooms and a teal gold-bordered centre panel. Timeless and elegant.</p>
+          <p class="amount-field-label">Voucher Amount</p>
+          <div class="amount-input-wrap">
+            <span class="amount-prefix">£</span>
+            <input class="amount-input" type="number" min="10" max="1000" placeholder="Enter amount" data-card="1" aria-label="Voucher amount for Blue Orchid"/>
+          </div>
+          <p class="amount-hint">Minimum £10 — Maximum £1,000</p>
+          <button class="btn-select" data-card="1">Select This Design</button>
+        </div>
+      </article>
+
+      <!-- CARD 2 -->
+      <article class="v-card" id="card-2" tabindex="0" role="button" aria-label="Rose Petal template">
+        <div class="tick" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="card-img">
+          <img src="card_template_2.png" alt="Rose Petal — blush pink background with rose petals and teal centre panel" loading="lazy"/>
+          <span class="card-style-tag">Romantic</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-name">Rose Petal</h3>
+          <p class="card-desc">Soft blush pink with scattered rose petals and a deep teal panel. Perfect for birthdays, anniversaries, and celebrations.</p>
+          <p class="amount-field-label">Voucher Amount</p>
+          <div class="amount-input-wrap">
+            <span class="amount-prefix">£</span>
+            <input class="amount-input" type="number" min="10" max="1000" placeholder="Enter amount" data-card="2" aria-label="Voucher amount for Rose Petal"/>
+          </div>
+          <p class="amount-hint">Minimum £10 — Maximum £1,000</p>
+          <button class="btn-select" data-card="2">Select This Design</button>
+        </div>
+      </article>
+
+      <!-- CARD 3 -->
+      <article class="v-card" id="card-3" tabindex="0" role="button" aria-label="Midnight Orchid template">
+        <div class="tick" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="card-img">
+          <img src="card_template_3.png" alt="Midnight Orchid — dark navy with gold orchid art and teal centre panel" loading="lazy"/>
+          <span class="card-style-tag">Luxury</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-name">Midnight Orchid</h3>
+          <p class="card-desc">Deep navy with gold botanical line art — the most luxurious of our designs. Ideal for premium treatments and special occasions.</p>
+          <p class="amount-field-label">Voucher Amount</p>
+          <div class="amount-input-wrap">
+            <span class="amount-prefix">£</span>
+            <input class="amount-input" type="number" min="10" max="1000" placeholder="Enter amount" data-card="3" aria-label="Voucher amount for Midnight Orchid"/>
+          </div>
+          <p class="amount-hint">Minimum £10 — Maximum £1,000</p>
+          <button class="btn-select" data-card="3">Select This Design</button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ── REVIEWS ── -->
+  <section class="reviews-section" id="section-reviews">
+    <div class="reviews-header">
+      <h3>Happy Customer Reviews</h3>
+      <div class="reviews-rating-badge">
+        <svg class="big-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <span class="rating-score">4.9</span>
+        <span style="font-size:0.72rem;color:var(--text-mid);font-weight:500">3,000+ reviews</span>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="review-text">"I bought a gift voucher for my mum's birthday and she absolutely loved it. The e-card arrived instantly and looked so professional. She's already booked her HydraFacial!"</p>
+        <p class="review-author">Priya M.</p>
+        <p class="review-date">Verified Purchase · February 2026</p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="review-text">"Ordered the physical card for my sister's anniversary and it arrived beautifully presented. The Blue Orchid design is stunning — exactly what I see in the clinic. Will definitely order again."</p>
+        <p class="review-author">Sarah K.</p>
+        <p class="review-date">Verified Purchase · January 2026</p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="review-text">"Such a thoughtful gift idea! The process was so easy — picked the Midnight Orchid design, added a personal message, and it was sent straight away. My friend was thrilled. 10/10!"</p>
+        <p class="review-author">Fatima A.</p>
+        <p class="review-date">Verified Purchase · March 2026</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── STEP 2: PERSONALISE ── -->
+  <section class="personalise-section" id="section-personalise">
+    <hr class="section-divider"/>
+    <div class="section-title">
+      <h2>Personalise Your Voucher</h2>
+      <p>Add a message and choose how your voucher will be delivered.</p>
+      <div class="teal-line"></div>
+    </div>
+
+    <div class="two-col">
+      <!-- LEFT: Form -->
+      <div class="panel">
+        <h3 class="panel-title">Your Details</h3>
+        <p class="panel-sub">Fill in the recipient and sender details below.</p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="to-name">Recipient's Name</label>
+            <input class="form-input" type="text" id="to-name" placeholder="e.g. Sarah" autocomplete="off"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="from-name">Your Name</label>
+            <input class="form-input" type="text" id="from-name" placeholder="e.g. Emma" autocomplete="off"/>
+          </div>
+        </div>
+
+        <div class="form-row single">
+          <div class="form-group">
+            <label class="form-label" for="personal-msg">Personal Message <span style="font-weight:400;text-transform:none;letter-spacing:0;font-family:var(--font-body)">(optional)</span></label>
+            <textarea class="form-textarea" id="personal-msg" placeholder="Write a personal message to accompany your gift voucher…" maxlength="160" oninput="onMsgInput(this)"></textarea>
+            <p class="char-count"><span id="char-count">0</span> / 160 characters</p>
+          </div>
+        </div>
+
+        <!-- Delivery type -->
+        <p class="form-label" style="margin-bottom:8px">Delivery Method</p>
+        <div class="delivery-toggle">
+          <div class="delivery-opt active" id="opt-email" onclick="setDelivery('email')">
+            <div class="delivery-opt-icon">✉️</div>
+            <div class="delivery-opt-label">E-Card</div>
+            <div class="delivery-opt-sub">Sent instantly · Free</div>
+          </div>
+          <div class="delivery-opt" id="opt-physical" onclick="setDelivery('physical')">
+            <div class="delivery-opt-icon">📬</div>
+            <div class="delivery-opt-label">Physical Card</div>
+            <div class="delivery-opt-sub">Post or pickup</div>
+          </div>
+        </div>
+
+        <!-- Email fields — NO send time, just date -->
+        <div id="email-fields">
+          <div class="delivery-info-note">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Your e-card will be emailed to the recipient as soon as your order is confirmed.
+          </div>
+          <div class="form-row single">
+            <div class="form-group">
+              <label class="form-label" for="recipient-email">Recipient's Email Address</label>
+              <input class="form-input" type="email" id="recipient-email" placeholder="e.g. sarah@email.com"/>
+            </div>
+          </div>
+        </div>
+
+        <!-- Physical delivery fields -->
+        <div class="address-fields" id="physical-fields">
+          <p class="form-label" style="margin-bottom:8px">Collection or Delivery?</p>
+          <div class="delivery-toggle" style="margin-bottom:14px">
+            <div class="delivery-opt active" id="opt-pickup" onclick="setPhysical('pickup')">
+              <div class="delivery-opt-icon">🏪</div>
+              <div class="delivery-opt-label">Clinic Pickup</div>
+              <div class="delivery-opt-sub">Ready same day · Free</div>
+            </div>
+            <div class="delivery-opt" id="opt-post" onclick="setPhysical('post')">
+              <div class="delivery-opt-icon">🚚</div>
+              <div class="delivery-opt-label">Post to Address</div>
+              <div class="delivery-opt-sub">3–5 working days · £3.99</div>
+            </div>
+          </div>
+
+          <div id="pickup-fields">
+            <div class="delivery-info-note">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Your card will be ready to collect from your chosen clinic. Please bring your order confirmation email.
+            </div>
+            <div class="form-row single">
+              <div class="form-group">
+                <label class="form-label" for="pickup-clinic">Choose Clinic</label>
+                <select class="form-select" id="pickup-clinic">
+                  <option value="">Select a clinic…</option>
+                  <option>Ilford</option>
+                  <option>Loughton, Essex</option>
+                  <option>Woodford Green</option>
+                  <option>Colchester, Essex</option>
+                  <option>Upminster</option>
+                  <option>Chingford</option>
+                  <option>East Ham, London</option>
+                  <option>Hammersmith, London</option>
+                  <option>Harrow, London</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row single">
+              <div class="form-group">
+                <label class="form-label" for="pickup-date">Preferred Pickup Date</label>
+                <input class="form-input" type="date" id="pickup-date"/>
+              </div>
+            </div>
+          </div>
+
+          <div id="post-fields" class="hidden">
+            <div class="delivery-info-note">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Delivered by Royal Mail First Class. Please allow <strong>3–5 working days</strong> for delivery. A postage fee of £3.99 will be added at checkout.
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="addr-name">Full Name</label>
+                <input class="form-input" type="text" id="addr-name" placeholder="Recipient's full name"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="addr-phone">Phone Number</label>
+                <input class="form-input" type="tel" id="addr-phone" placeholder="e.g. 07700 900000"/>
+              </div>
+            </div>
+            <div class="form-row single">
+              <div class="form-group">
+                <label class="form-label" for="addr-line1">Address Line 1</label>
+                <input class="form-input" type="text" id="addr-line1" placeholder="House number and street"/>
+              </div>
+            </div>
+            <div class="form-row single">
+              <div class="form-group">
+                <label class="form-label" for="addr-line2">Address Line 2 <span style="font-weight:400;text-transform:none;letter-spacing:0;font-family:var(--font-body)">(optional)</span></label>
+                <input class="form-input" type="text" id="addr-line2" placeholder="Flat, apartment, etc."/>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="addr-city">City / Town</label>
+                <input class="form-input" type="text" id="addr-city" placeholder="e.g. London"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="addr-postcode">Postcode</label>
+                <input class="form-input" type="text" id="addr-postcode" placeholder="e.g. E6 1AA"/>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-checkout-cta" id="btn-to-checkout" onclick="goToCheckout()">
+          Continue to Checkout &rarr;
+        </button>
+      </div>
+
+      <!-- RIGHT: Live Preview -->
+      <div class="preview-panel" id="preview-panel">
+        <div class="panel-title" style="margin-bottom:10px">Live Preview</div>
+        <div class="preview-card-wrap">
+          <img id="preview-img" src="card_template_1.png" alt="Card preview"/>
+          <div class="preview-overlay">
+            <div class="preview-to" id="preview-to">For Someone Special</div>
+            <div class="preview-msg" id="preview-msg">Your personal message will appear here…</div>
+            <div class="preview-from" id="preview-from"></div>
+          </div>
+          <div class="preview-amount-badge" id="preview-amount">£—</div>
+        </div>
+        <div class="preview-meta">
+          <div class="preview-meta-row">
+            <span class="preview-meta-key">Design</span>
+            <span class="preview-meta-val" id="meta-design">—</span>
+          </div>
+          <div class="preview-meta-row">
+            <span class="preview-meta-key">Amount</span>
+            <span class="preview-meta-val" id="meta-amount">—</span>
+          </div>
+          <div class="preview-meta-row">
+            <span class="preview-meta-key">Delivery</span>
+            <span class="preview-meta-val teal" id="meta-delivery">E-Card — Free</span>
+          </div>
+          <div class="preview-meta-row">
+            <span class="preview-meta-key">Valid For</span>
+            <span class="preview-meta-val">12 months</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── STEP 3: CHECKOUT ── -->
+  <section class="checkout-section" id="section-checkout">
+    <hr class="section-divider"/>
+    <div class="section-title">
+      <h2>Checkout</h2>
+      <p>Review your order and complete your payment below.</p>
+      <div class="teal-line"></div>
+    </div>
+
+    <div class="checkout-grid">
+      <!-- LEFT: Order Summary -->
+      <div class="panel">
+        <h3 class="panel-title" style="margin-bottom:16px">Order Summary</h3>
+        <div class="summary-line">
+          <span class="summary-key">Design</span>
+          <span class="summary-val" id="sum-design">—</span>
+        </div>
+        <div class="summary-line">
+          <span class="summary-key">Voucher Amount</span>
+          <span class="summary-val" id="sum-amount">—</span>
+        </div>
+        <div class="summary-line">
+          <span class="summary-key">Recipient</span>
+          <span class="summary-val" id="sum-recipient">—</span>
+        </div>
+        <div class="summary-line">
+          <span class="summary-key">Delivery Method</span>
+          <span class="summary-val" id="sum-delivery">—</span>
+        </div>
+        <div class="summary-line">
+          <span class="summary-key">Delivery Cost</span>
+          <span class="summary-val" id="sum-delivery-cost" style="color:var(--teal)">Free</span>
+        </div>
+        <div class="summary-line">
+          <span class="summary-key">Valid For</span>
+          <span class="summary-val">12 months from purchase</span>
+        </div>
+        <div class="summary-total-row">
+          <span class="summary-total-label">Total to Pay</span>
+          <span class="summary-total-amount" id="sum-total">£0.00</span>
+        </div>
+
+        <!-- Mini preview in checkout -->
+        <div style="margin-top:16px; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow);">
+          <img id="checkout-preview-img" src="card_template_1.png" alt="Selected card" style="width:100%;display:block;"/>
+        </div>
+      </div>
+
+      <!-- RIGHT: Payment -->
+      <div class="panel">
+        <h3 class="panel-title" style="margin-bottom:6px">Payment Method</h3>
+        <p class="panel-sub">Select how you would like to pay.</p>
+
+        <div class="payment-methods-grid">
+          <div class="pay-method active" onclick="selectPayment(this,'card')" data-method="card">
+            <div class="pay-method-logo">
+              <svg viewBox="0 0 38 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="38" height="24" rx="4" fill="#1fc1d0"/>
+                <rect x="3" y="8" width="32" height="3" fill="white" opacity=".9"/>
+                <rect x="3" y="15" width="8" height="2" rx="1" fill="white" opacity=".7"/>
+                <rect x="13" y="15" width="5" height="2" rx="1" fill="white" opacity=".7"/>
+              </svg>
+            </div>
+            <div class="pay-method-label">Card</div>
+          </div>
+          <div class="pay-method" onclick="selectPayment(this,'paypal')" data-method="paypal">
+            <div class="pay-method-logo">
+              <svg viewBox="0 0 60 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <text x="2" y="18" font-family="Arial" font-weight="bold" font-size="16" fill="#003087">Pay</text>
+                <text x="28" y="18" font-family="Arial" font-weight="bold" font-size="16" fill="#009cde">Pal</text>
+              </svg>
+            </div>
+            <div class="pay-method-label">PayPal</div>
+          </div>
+          <div class="pay-method" onclick="selectPayment(this,'apple')" data-method="apple">
+            <div class="pay-method-logo">
+              <svg viewBox="0 0 40 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="40" height="24" rx="4" fill="#000"/>
+                <text x="5" y="17" font-family="Arial" font-weight="bold" font-size="11" fill="white"> Pay</text>
+              </svg>
+            </div>
+            <div class="pay-method-label">Apple Pay</div>
+          </div>
+          <div class="pay-method" onclick="selectPayment(this,'google')" data-method="google">
+            <div class="pay-method-logo">
+              <svg viewBox="0 0 50 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <text x="2" y="17" font-family="Arial" font-size="11" fill="#4285F4" font-weight="bold">G</text>
+                <text x="12" y="17" font-family="Arial" font-size="11" fill="#EA4335" font-weight="bold">o</text>
+                <text x="20" y="17" font-family="Arial" font-size="11" fill="#FBBC05" font-weight="bold">o</text>
+                <text x="28" y="17" font-family="Arial" font-size="11" fill="#4285F4" font-weight="bold">g</text>
+                <text x="35" y="17" font-family="Arial" font-size="11" fill="#34A853" font-weight="bold">le</text>
+              </svg>
+            </div>
+            <div class="pay-method-label">Google Pay</div>
+          </div>
+          <div class="pay-method" onclick="selectPayment(this,'klarna')" data-method="klarna">
+            <div class="pay-method-logo">
+              <svg viewBox="0 0 50 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="50" height="24" rx="4" fill="#FFB3C7"/>
+                <text x="8" y="17" font-family="Arial" font-weight="bold" font-size="11" fill="#17120e">Klarna</text>
+              </svg>
+            </div>
+            <div class="pay-method-label">Klarna</div>
+          </div>
+          <div class="pay-method" onclick="selectPayment(this,'bank')" data-method="bank">
+            <div class="pay-method-logo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1fc1d0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/>
+              </svg>
+            </div>
+            <div class="pay-method-label">Bank</div>
+          </div>
+        </div>
+
+        <!-- Card fields -->
+        <div class="card-fields visible" id="card-fields">
+          <div class="form-row single" style="margin-bottom:10px">
+            <div class="form-group">
+              <label class="form-label" for="card-name">Name on Card</label>
+              <input class="form-input" type="text" id="card-name" placeholder="As it appears on your card"/>
+            </div>
+          </div>
+          <div class="form-row single" style="margin-bottom:10px">
+            <div class="form-group">
+              <label class="form-label" for="card-num">Card Number</label>
+              <input class="form-input" type="text" id="card-num" placeholder="•••• •••• •••• ••••" maxlength="19"/>
+            </div>
+          </div>
+          <div class="form-row" style="margin-bottom:14px">
+            <div class="form-group">
+              <label class="form-label" for="card-exp">Expiry Date</label>
+              <input class="form-input" type="text" id="card-exp" placeholder="MM / YY" maxlength="7"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="card-cvc">Security Code</label>
+              <input class="form-input" type="text" id="card-cvc" placeholder="CVC" maxlength="4"/>
+            </div>
+          </div>
+        </div>
+
+        <!-- Billing -->
+        <div class="form-row single" style="margin-bottom:10px">
+          <div class="form-group">
+            <label class="form-label" for="billing-name">Your Full Name</label>
+            <input class="form-input" type="text" id="billing-name" placeholder="Your full name"/>
+          </div>
+        </div>
+        <div class="form-row single" style="margin-bottom:10px">
+          <div class="form-group">
+            <label class="form-label" for="billing-email">Your Email Address</label>
+            <input class="form-input" type="email" id="billing-email" placeholder="Your email — confirmation will be sent here"/>
+          </div>
+        </div>
+
+        <button class="btn-pay" id="btn-pay" onclick="completePurchase()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          Complete Purchase
+        </button>
+        <p class="pay-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          Secure payment — powered by Stripe
+        </p>
+        <div style="display:flex;align-items:center;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap">
+          <svg width="40" height="14" viewBox="0 0 40 14" fill="none"><text x="0" y="12" font-family="Arial" font-weight="bold" font-size="14" fill="#1A1F71">VISA</text></svg>
+          <svg width="32" height="20" viewBox="0 0 32 20"><circle cx="12" cy="10" r="10" fill="#EB001B"/><circle cx="20" cy="10" r="10" fill="#F79E1B" opacity=".9"/></svg>
+          <svg width="36" height="14" viewBox="0 0 36 14"><rect width="36" height="14" rx="2" fill="#016FD0"/><text x="4" y="11" font-family="Arial" font-weight="bold" font-size="8" fill="white">AMEX</text></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-inner">
+    <div class="trust-item"><span class="trust-dot"></span>Redeemable at all 9 UK clinics</div>
+    <div class="trust-item"><span class="trust-dot"></span>Secure encrypted checkout</div>
+    <div class="trust-item"><span class="trust-dot"></span>Valid for 12 months</div>
+    <div class="trust-item"><span class="trust-dot"></span>Instant email or physical delivery</div>
+    <div class="trust-item"><span class="trust-dot"></span>Established 2004 · 3,000+ reviews</div>
+  </div>
+</div>
+
+<!-- STICKY MOBILE BAR -->
+<div class="sticky-mobile" id="sticky-mobile">
+  <div class="sticky-info">
+    <span id="sticky-design-label">No design selected</span><br/>
+    <strong id="sticky-amount-label">£0.00</strong>
+  </div>
+  <button class="btn-sticky" onclick="goToCheckout()">Checkout</button>
+</div>
+
+<!-- PREVIEW MODAL -->
+<div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal">
+    <img id="modal-img" src="" alt=""/>
+    <div class="modal-body">
+      <h3 class="modal-title" id="modal-title"></h3>
+      <p class="modal-sub" id="modal-sub"></p>
+      <div class="modal-actions">
+        <button class="btn-modal-pick" id="btn-modal-pick">Select This Design</button>
+        <button class="btn-modal-close" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// ── STATE ──
+const S = {
+  card: null,
+  amount: null,
+  delivery: 'email',
+  physical: 'pickup',
+  payment: 'card',
+  names: { 1:'Blue Orchid', 2:'Rose Petal', 3:'Midnight Orchid' },
+  imgs:  { 1:'card_template_1.png', 2:'card_template_2.png', 3:'card_template_3.png' },
+  descs: {
+    1:'Classic white design with blue orchid flowers — timeless and elegant.',
+    2:'Romantic blush pink with scattered rose petals — perfect for celebrations.',
+    3:'Luxurious dark navy with gold botanical art — ideal for premium treatments.'
+  }
+};
+
+// ── AMOUNT INPUTS ──
+document.querySelectorAll('.amount-input').forEach(inp => {
+  inp.addEventListener('input', () => {
+    const c = parseInt(inp.dataset.card);
+    const v = parseFloat(inp.value);
+    if (!isNaN(v) && v >= 10 && v <= 1000) {
+      S.amount = v;
+      if (S.card === c) updatePreview();
+    } else {
+      if (S.card === c) { S.amount = null; updatePreview(); }
+    }
+  });
+});
+
+// ── SELECT CARD ──
+document.querySelectorAll('.btn-select').forEach(btn => {
+  btn.addEventListener('click', () => selectCard(parseInt(btn.dataset.card)));
+});
+
+function selectCard(id) {
+  const inp = document.querySelector(`.amount-input[data-card="${id}"]`);
+  const v = parseFloat(inp.value);
+  if (!inp.value || isNaN(v) || v < 10 || v > 1000) {
+    showToast('Please enter a valid amount (£10 – £1,000).');
+    inp.focus();
+    return;
+  }
+  S.card = id;
+  S.amount = v;
+
+  document.querySelectorAll('.v-card').forEach(c => { c.classList.remove('selected'); c.setAttribute('aria-pressed','false'); });
+  document.getElementById(`card-${id}`).classList.add('selected');
+  document.getElementById(`card-${id}`).setAttribute('aria-pressed','true');
+
+  document.querySelectorAll('.btn-select').forEach(b => { b.textContent = 'Select This Design'; b.classList.remove('active-state'); });
+  const btn = document.querySelector(`.btn-select[data-card="${id}"]`);
+  btn.textContent = 'Selected ✓';
+  btn.classList.add('active-state');
+
+  document.getElementById('section-personalise').classList.add('visible');
+  document.getElementById('section-personalise').scrollIntoView({ behavior:'smooth', block:'start' });
+
+  setStep(2);
+  updatePreview();
+
+  document.getElementById('sticky-mobile').classList.add('visible');
+  updateStickyBar();
+
+  showToast(`${S.names[id]} selected!`);
+}
+
+// ── LIVE PREVIEW ──
+function updatePreview() {
+  if (!S.card) return;
+  const toName = document.getElementById('to-name').value.trim() || 'Someone Special';
+  const fromName = document.getElementById('from-name').value.trim();
+  const msg = document.getElementById('personal-msg').value.trim();
+
+  document.getElementById('preview-img').src = S.imgs[S.card];
+  document.getElementById('checkout-preview-img').src = S.imgs[S.card];
+  document.getElementById('preview-to').textContent = 'For ' + toName;
+  document.getElementById('preview-msg').textContent = msg || 'Your personal message will appear here…';
+  document.getElementById('preview-from').textContent = fromName ? 'With love from ' + fromName : '';
+  document.getElementById('preview-amount').textContent = S.amount ? `£${S.amount.toFixed(2)}` : '£—';
+  document.getElementById('meta-design').textContent = S.names[S.card];
+  document.getElementById('meta-amount').textContent = S.amount ? `£${S.amount.toFixed(2)}` : '—';
+
+  // Checkout summary
+  document.getElementById('sum-design').textContent = S.names[S.card];
+  document.getElementById('sum-amount').textContent = S.amount ? `£${S.amount.toFixed(2)}` : '—';
+  document.getElementById('sum-recipient').textContent = toName !== 'Someone Special' ? toName : '—';
+
+  const deliveryCost = (S.delivery === 'physical' && S.physical === 'post') ? 3.99 : 0;
+  const total = (S.amount || 0) + deliveryCost;
+  document.getElementById('sum-total').textContent = `£${total.toFixed(2)}`;
+  updateStickyBar();
+}
+
+// ── LIVE PREVIEW INPUTS ──
+['to-name','from-name','personal-msg'].forEach(id => {
+  document.getElementById(id).addEventListener('input', updatePreview);
+});
+
+// ── CHAR COUNT ──
+function onMsgInput(el) {
+  document.getElementById('char-count').textContent = el.value.length;
+  updatePreview();
+}
+
+// ── DELIVERY TYPE ──
+function setDelivery(type) {
+  S.delivery = type;
+  document.getElementById('opt-email').classList.toggle('active', type==='email');
+  document.getElementById('opt-physical').classList.toggle('active', type==='physical');
+  document.getElementById('email-fields').style.display = type==='email' ? '' : 'none';
+  document.getElementById('physical-fields').classList.toggle('visible', type==='physical');
+
+  const deliveryLabel = type === 'email' ? 'E-Card — Free' : (S.physical === 'post' ? 'Post — £3.99 · 3–5 days' : 'Clinic Pickup — Free');
+  document.getElementById('meta-delivery').textContent = deliveryLabel;
+  document.getElementById('sum-delivery').textContent = type === 'email' ? 'E-Card (Email)' : (S.physical === 'post' ? 'Physical — Post (3–5 working days)' : 'Physical — Clinic Pickup');
+  document.getElementById('sum-delivery-cost').textContent = (type === 'physical' && S.physical === 'post') ? '£3.99' : 'Free';
+  document.getElementById('sum-delivery-cost').style.color = (type === 'physical' && S.physical === 'post') ? 'var(--text-dark)' : 'var(--teal)';
+  updatePreview();
+}
+
+// ── PHYSICAL SUB-TYPE ──
+function setPhysical(type) {
+  S.physical = type;
+  document.getElementById('opt-pickup').classList.toggle('active', type==='pickup');
+  document.getElementById('opt-post').classList.toggle('active', type==='post');
+  document.getElementById('pickup-fields').style.display = type==='pickup' ? '' : 'none';
+  document.getElementById('post-fields').classList.toggle('hidden', type!=='post');
+  setDelivery('physical');
+}
+
+// ── PAYMENT METHOD ──
+function selectPayment(el, method) {
+  S.payment = method;
+  document.querySelectorAll('.pay-method').forEach(m => m.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('card-fields').classList.toggle('visible', method === 'card');
+}
+
+// ── STEP INDICATOR ──
+function setStep(n) {
+  [1,2,3].forEach(i => {
+    const el = document.getElementById(`step-${i}`);
+    el.classList.remove('active','done','inactive');
+    if (i < n) el.classList.add('done');
+    else if (i === n) el.classList.add('active');
+    else el.classList.add('inactive');
+  });
+}
+
+// ── GO TO CHECKOUT ──
+function goToCheckout() {
+  if (!S.card || !S.amount) {
+    showToast('Please select a card design and enter an amount first.');
+    document.getElementById('section-design').scrollIntoView({ behavior:'smooth' });
+    return;
+  }
+  document.getElementById('section-checkout').classList.add('visible');
+  document.getElementById('section-checkout').scrollIntoView({ behavior:'smooth', block:'start' });
+  setStep(3);
+  updatePreview();
+}
+
+// ── COMPLETE PURCHASE ──
+function completePurchase() {
+  if (!S.card || !S.amount) {
+    showToast('Please complete your order details first.');
+    return;
+  }
+  const orderData = {
+    card: S.card,
+    cardName: S.names[S.card],
+    cardImg: S.imgs[S.card],
+    amount: S.amount,
+    delivery: S.delivery,
+    physical: S.physical,
+    toName: document.getElementById('to-name').value.trim(),
+    fromName: document.getElementById('from-name').value.trim(),
+    msg: document.getElementById('personal-msg').value.trim(),
+    buyerEmail: document.getElementById('billing-email').value.trim(),
+    buyerName: document.getElementById('billing-name').value.trim(),
+    payment: S.payment,
+    orderId: 'SHU-' + Math.random().toString(36).substr(2,8).toUpperCase(),
+    date: new Date().toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' })
+  };
+  sessionStorage.setItem('shumailasOrder', JSON.stringify(orderData));
+  window.location.href = 'confirmation.html';
+}
+
+// ── MODAL ──
+document.querySelectorAll('.card-img img').forEach(img => {
+  img.addEventListener('click', e => {
+    const card = img.closest('.v-card');
+    const id = parseInt(card.id.split('-')[1]);
+    openModal(id);
+  });
+});
+
+function openModal(id) {
+  document.getElementById('modal-img').src = S.imgs[id];
+  document.getElementById('modal-img').alt = S.names[id];
+  document.getElementById('modal-title').textContent = S.names[id];
+  document.getElementById('modal-sub').textContent = S.descs[id];
+  document.getElementById('btn-modal-pick').onclick = () => { closeModal(); selectCard(id); };
+  const overlay = document.getElementById('modal-overlay');
+  overlay.classList.add('open');
+  overlay.setAttribute('aria-hidden','false');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  const overlay = document.getElementById('modal-overlay');
+  overlay.classList.remove('open');
+  overlay.setAttribute('aria-hidden','true');
+  document.body.style.overflow = '';
+}
+document.getElementById('modal-overlay').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ── KEYBOARD ACCESS ──
+document.querySelectorAll('.v-card').forEach(card => {
+  card.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(parseInt(card.id.split('-')[1])); }
+  });
+});
+
+// ── STICKY BAR ──
+function updateStickyBar() {
+  document.getElementById('sticky-design-label').textContent = S.card ? S.names[S.card] : 'No design selected';
+  document.getElementById('sticky-amount-label').textContent = S.amount ? `£${S.amount.toFixed(2)}` : '£0.00';
+}
+
+// ── TOAST ──
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+// ── INIT ──
+const today = new Date().toISOString().split('T')[0];
+if (document.getElementById('pickup-date')) { document.getElementById('pickup-date').value = today; document.getElementById('pickup-date').min = today; }
+</script>
+</body>
+</html>
